@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Every Day With You</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      font-family: 'Inter', sans-serif;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes slideInRight {
+      from {
+        opacity: 0;
+        transform: translateX(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes slideInLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes pulse-subtle {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.7; }
+    }
+
+    .animate-fadeInUp {
+      animation: fadeInUp 0.6s ease-out forwards;
+      opacity: 0;
+    }
+
+    .animate-slideInRight {
+      animation: slideInRight 0.6s ease-out forwards;
+      opacity: 0;
+    }
+
+    .animate-slideInLeft {
+      animation: slideInLeft 0.6s ease-out forwards;
+      opacity: 0;
+    }
+
+    .animate-pulse-subtle {
+      animation: pulse-subtle 3s ease-in-out infinite;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #d58888;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: rgba(99, 102, 241, 0.4);
+      border-radius: 3px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(99, 102, 241, 0.6);
+    }
+
+    .message-bubble {
+      word-break: break-word;
+      max-width: 100%;
+    }
+
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+      gap: 8px;
+    }
+
+    .photo-thumb {
+      aspect-ratio: 1;
+      object-fit: cover;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .photo-thumb:hover {
+      transform: scale(1.1);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    }
+
+    .timeline-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #6366f1;
+      position: relative;
+    }
+
+    .timeline-dot::after {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border: 2px solid #6366f1;
+      border-radius: 50%;
+      opacity: 0;
+      animation: ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+    }
+
+    @keyframes ping {
+      75%, 100% {
+        transform: scale(2);
+        opacity: 0;
+      }
+    }
+
+    .expanded-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+    }
+
+    .expanded-content.open {
+      max-height: 1000px;
+    }
+
+    .glass-effect {
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #6366f1 0%, #ec4899 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .timestamp {
+      font-size: 0.75rem;
+      color: #999;
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body class="text-gray-900">
+
+  <!-- Minimal header -->
+  <header class="sticky top-0 z-50 glass-effect border-b border-gray-200">
+    <div class="max-w-2xl mx-auto px-4 py-4 flex items-center justify-between">
+      <h1 class="font-display text-lg font-bold gradient-text">Every Day With You</h1>
+      <div class="text-sm text-gray-500">Since Day 1</div>
+    </div>
+  </header>
+
+  <!-- Main content -->
+  <main class="max-w-2xl mx-auto px-4 py-8">
+
+    <!-- Timeline intro -->
+    <div class="mb-12 text-center">
+      <p class="text-gray-700 text-base leading-relaxed">
+        A collection of every moment we've shared. <br>
+        <span class="text-sm text-gray-550">Even when we're miles apart.</span>
+      </p>
+    </div>
+
+    <!-- Timeline container -->
+    <div class="space-y-8" id="timeline-container"></div>
+
+    <!-- Birthday message -->
+    <div class="mt-16 mb-12">
+      <div class="bg-gradient-to-br from-indigo-50 to-pink-50 rounded-3xl p-8 border border-indigo-100">
+        <h2 class="font-display text-3xl font-bold mb-3">Happy Birthday 🎂</h2>
+        <p class="text-gray-700 text-base leading-relaxed">
+          Every photo you've sent me—even the silly ones, the random ones, the ones at 3am—means more than you know. Distance doesn't matter when someone's this close to your heart.
+        </p>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Modal for full-size photos -->
+  <div id="photo-modal" class="hidden fixed inset-0 z-50 bg-black bg-opacity-80 flex items-center justify-center p-4" onclick="closeModal()">
+    <div class="relative max-w-lg w-full" onclick="event.stopPropagation()">
+      <img id="modal-photo" src="" alt="" class="w-full rounded-lg">
+      <button onclick="closeModal()" class="absolute top-4 right-4 bg-white rounded-full p-2 hover:bg-gray-100 transition-all">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    const timelineData = [
+      {
+        id: 1,
+        date: '02/23/2026',
+        time: '4:29 PM',
+        message: 'Fashion maker',
+        photo: 'model_1.jpg',
+        emoji: '👠'
+      },
+      {
+        id: 2,
+        date: '02/28/2026',
+        time: '10:29 AM',
+        message: 'Your beautiful eyes',
+        photo: 'ayes.jpg',
+        emoji: '👀'
+      },
+      {
+        id: 3,
+        date: '03/01/2026',
+        time: '11:31 AM',
+        message: 'First face reveal',
+        photo: 'first_imag.jpg',
+        emoji: '🌙'
+      },
+      {
+        id: 4,
+        date: '03/02/2026',
+        time: '5:35 AM',
+        message: 'First time henna',
+        photo: 'first_time_hinna.jpg',
+        emoji: '💅🏼'
+      },
+      {
+        id: 5,
+        date: '03/04/2026',
+        time: '2:09 PM',
+        message: 'colorful day',
+        photo: 'fun_time.jpg',
+        emoji: '🎨'
+      },
+      {
+        id: 6,
+        date: '03/06/2026',
+        time: '8:28 PM',
+        message: 'Hard time',
+        photo: 'hard_time.jpg',
+        emoji: '📐'
+      },
+      {
+        id: 7,
+        date: '03/05/2026',
+        time: '5:52 AM',
+        message: 'Fav baby',
+        photo: 'fav_baby.jpg',
+        emoji: '💙'
+      },
+      {
+        id: 8,
+        date: '03/06/2026',
+        time: '5:39 AM',
+        message: 'The best artist in the world',
+        photo: 'artist.jpg',
+        emoji: '💙'
+      },
+      {
+        id: 9,
+        date: '03/07/2026',
+        time: '1:14 PM',
+        message: 'wedding day',
+        photo: 'an_other_fun_time.jpg',
+        emoji: '👰🏼‍♀️'
+      },
+      {
+        id: 10,
+        date: '03/08/2026',
+        time: '5:18 PM',
+        message: 'Sun light on your skin',
+        photo: 'sun_light.jpg',
+        emoji: '🌅'
+      },
+      
+    ];
+
+    function formatDate(dateString) {
+      if (dateString === 'Today') return 'Today';
+      const date = new Date(dateString);
+      const today = new Date();
+      const yesterday = new Date(today);
+      yesterday.setDate(yesterday.getDate() - 1);
+
+      if (date.toDateString() === today.toDateString()) return 'Today';
+      if (date.toDateString() === yesterday.toDateString()) return 'Yesterday';
+
+      return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+    }
+
+    function renderTimeline() {
+      const container = document.getElementById('timeline-container');
+
+      timelineData.forEach((event, index) => {
+        const eventDiv = document.createElement('div');
+        eventDiv.className = 'animate-fadeInUp';
+        eventDiv.style.animationDelay = `${index * 80}ms`;
+
+        eventDiv.innerHTML = `
+          <div class="flex gap-4">
+            <!-- Timeline line and dot -->
+            <div class="flex flex-col items-center">
+              <div class="timeline-dot"></div>
+              ${index < timelineData.length - 1 ? '<div class="w-0.5 h-24 bg-gradient-to-b from-indigo-300 to-pink-200 my-2"></div>' : ''}
+            </div>
+
+            <!-- Message card -->
+            <div class="flex-1 pb-4">
+              <div class="bg-gray-50 rounded-2xl p-4 hover:bg-gray-100 transition-colors">
+                <!-- Header -->
+                <div class="flex items-start justify-between mb-3">
+                  <div>
+                    <p class="font-medium text-sm text-gray-900">${formatDate(event.date)}</p>
+                    <p class="text-xs text-gray-500">${event.time}</p>
+                  </div>
+                  <span class="text-xl">${event.emoji}</span>
+                </div>
+
+                <!-- Message -->
+                <p class="text-sm text-gray-700 mb-3 leading-relaxed">${event.message}</p>
+
+                <!-- Photo -->
+                <div class="mb-3">
+                  <img 
+                    src="${event.photo}" 
+                    alt="${event.message}" 
+                    class="w-full rounded-lg object-cover aspect-square cursor-pointer hover:opacity-90 transition-opacity"
+                    onclick="openModal('${event.photo}')"
+                    onerror="this.src='https://via.placeholder.com/400x400?text=Photo'"
+                  >
+                </div>
+        `;
+
+        container.appendChild(eventDiv);
+      });
+    }
+
+    function openModal(photoUrl) {
+      document.getElementById('modal-photo').src = photoUrl;
+      document.getElementById('photo-modal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('photo-modal').classList.add('hidden');
+    }
+
+    document.addEventListener('DOMContentLoaded', renderTimeline);
+  </script>
+
+</body>
+</html>
